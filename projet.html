@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <center><h1>Portfolio Builder Platform</h1></center>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop Editor</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; margin: 0; height: 100vh; }
+        #toolbar { width: 25%; background: #2c3e50; color: white; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        #canvas { width: 75%; background: #f4f6f7; padding: 20px; position: relative; border: 2px dashed #bdc3c7; margin: 10px; overflow-y: auto; }
+        .draggable-item { background: #34495e; padding: 10px; border-radius: 4px; cursor: grab; text-align: center; }
+        .dropped-element { background: white; padding: 15px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .save-btn { background: #27ae60; color: white; border: none; padding: 10px; font-size: 16px; cursor: pointer; border-radius: 4px; margin-top: auto; }
+        .subdomain-input { padding: 8px; border-radius: 4px; border: none; }
+    </style>
+</head>
+<body>
+
+    <div id="toolbar">
+        <h3>Components</h3>
+        <div class="draggable-item" draggable="true" data-type="header">Header Block</div>
+        <div class="draggable-item" draggable="true" data-type="bio">About Me Bio</div>
+        <div class="draggable-item" draggable="true" data-type="gallery">Project Gallery Block</div>
+        <div class="draggable-item" draggable="true" data-type="contact">Contact Form Block</div>
+        
+        <hr style="width:100%">
+        
+        <h3>Publish Settings</h3>
+        <input type="text" id="subdomain" class="subdomain-input" placeholder="yourname (subdomain)">
+        <button class="save-btn" onclick="savePortfolio()">Publish Portfolio</button>
+    </div>
+
+    <div id="canvas" ondragover="allowDrop(event)" ondrop="drop(event)">
+        <p style="color: #7f8c8d; text-align: center; margin-top: 20%;">Drag components from the sidebar into this workspace area.</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
